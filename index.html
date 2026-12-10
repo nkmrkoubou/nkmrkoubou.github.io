@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nkmrkoubou のゲーム</title>
-<meta name="description" content="nkmrkoubou が作っている iPhone ゲームの一覧です。各ゲームのサポートページとプライバシーポリシーはこちらから。">
+<meta name="description" content="nkmrkoubou が作っている iPhone ゲームの一覧です。各ゲームのサポートページとプライバシーポリシーはこちらから。 Games by nkmrkoubou, with each game's support page and privacy policy.">
+<script>
+// Language: ?lang=ja|en, then the choice saved by the globe button (shared by every page on this site), then the browser's language.
+(function(){
+  var T = {ja: 'nkmrkoubou のゲーム', en: 'Games by nkmrkoubou'}, KEY = 'nkmrkoubou-lang', l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY); } catch (e) {}
+  if (l !== 'ja' && l !== 'en') l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+  document.documentElement.lang = l; document.title = T[l];
+  window.setLang = function(v){ try { localStorage.setItem(KEY, v); } catch (e) {} document.documentElement.lang = v; document.title = T[v]; };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -21,21 +31,28 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>nkmrkoubou のゲーム</h1>
-  <p>iPhone向けのゲームを作っています。ゲームを選ぶと、そのゲームのサポートページとプライバシーポリシーを見られます。</p>
+  <div class="topbar">
+    <button class="lang-btn" type="button" aria-label="言語 / Language" onclick="setLang(document.documentElement.lang === 'ja' ? 'en' : 'ja')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg>
+      <span lang="ja">English</span><span lang="en">日本語</span>
+    </button>
+  </div>
+  <h1><span lang="ja">nkmrkoubou のゲーム</span><span lang="en">Games by nkmrkoubou</span></h1>
+  <p lang="ja">iPhone向けのゲームを作っています。ゲームを選ぶと、そのゲームのサポートページとプライバシーポリシーを見られます。</p>
+  <p lang="en">I make games for iPhone. Choose a game to see its support page and privacy policy. Some games are available in Japanese only.</p>
 
   <ul class="games">
-    <li><a href="nekoninja/"><img src="nekoninja/icon.png" alt=""><span><span class="name">ねこニンジャ</span><br><span class="sub">画面の左右をおして、忍者ネコが塔をのぼるゲーム</span></span></a></li>
-    <li><a href="shinen-drill/"><img src="shinen-drill/icon.png" alt=""><span><span class="name">深淵ドリル</span><br><span class="sub">地面をタップして掘り進む放置ゲーム</span></span></a></li>
-    <li><a href="mokublock/"><img src="mokublock/icon.png" alt=""><span><span class="name">もくもくブロック</span><br><span class="sub">木のブロックを置いて、たて・よこをそろえて消すパズル</span></span></a></li>
-    <li><a href="nekonekorunners/"><img src="nekonekorunners/icon.png" alt=""><span><span class="name">ねこねこランナーズ</span><br><span class="sub">ネコが町を走りぬけるランゲーム</span></span></a></li>
-    <li><a href="nekotower/"><img src="nekotower/icon.png" alt=""><span><span class="name">つみつみネコタワー</span><br><span class="sub">タップでネコを積み上げる積みゲーム</span></span></a></li>
-    <li><a href="nobineko/"><img src="nobineko/icon.png" alt=""><span><span class="name">のびーるネコ</span><br><span class="sub">長押しでネコがのびて、屋根から屋根へ渡るゲーム</span></span></a></li>
-    <li><a href="pocket-pinball/"><img src="pocket-pinball/icon.png" alt=""><span><span class="name">ポケットピンボール</span><br><span class="sub">ネオンが光る爽快ピンボール</span></span></a></li>
+    <li><a href="nekoninja/"><img src="nekoninja/icon.png" alt=""><span><span class="name">ねこニンジャ</span><br><span class="sub"><span lang="ja">画面の左右をおして、忍者ネコが塔をのぼるゲーム</span><span lang="en">Tap the left and right sides of the screen to help a ninja cat climb a tower</span></span></span></a></li>
+    <li><a href="shinen-drill/"><img src="shinen-drill/icon.png" alt=""><span><span class="name"><span lang="ja">深淵ドリル</span><span lang="en">Abyss Drill</span></span><br><span class="sub"><span lang="ja">地面をタップして掘り進む放置ゲーム</span><span lang="en">An idle game where you tap the ground to dig</span></span></span></a></li>
+    <li><a href="mokublock/"><img src="mokublock/icon.png" alt=""><span><span class="name">もくもくブロック</span><br><span class="sub"><span lang="ja">木のブロックを置いて、たて・よこをそろえて消すパズル</span><span lang="en">A puzzle where you place wooden blocks and clear full rows and columns</span></span></span></a></li>
+    <li><a href="nekonekorunners/"><img src="nekonekorunners/icon.png" alt=""><span><span class="name">ねこねこランナーズ</span><br><span class="sub"><span lang="ja">ネコが町を走りぬけるランゲーム</span><span lang="en">A running game where cats dash through town</span></span></span></a></li>
+    <li><a href="nekotower/"><img src="nekotower/icon.png" alt=""><span><span class="name">つみつみネコタワー</span><br><span class="sub"><span lang="ja">タップでネコを積み上げる積みゲーム</span><span lang="en">Tap to stack cats as high as you can</span></span></span></a></li>
+    <li><a href="nobineko/"><img src="nobineko/icon.png" alt=""><span><span class="name">のびーるネコ</span><br><span class="sub"><span lang="ja">長押しでネコがのびて、屋根から屋根へ渡るゲーム</span><span lang="en">Hold to stretch a cat from rooftop to rooftop</span></span></span></a></li>
+    <li><a href="pocket-pinball/"><img src="pocket-pinball/icon.png" alt=""><span><span class="name">ポケットピンボール</span><br><span class="sub"><span lang="ja">ネオンが光る爽快ピンボール</span><span lang="en">Pinball with glowing neon lights</span></span></span></a></li>
   </ul>
 
-  <h2>お問い合わせ</h2>
-  <p>メール：<a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
+  <h2><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></h2>
+  <p><span lang="ja">メール：</span><span lang="en">Email: </span><a href="mailto:nkmrkoubou@gmail.com">nkmrkoubou@gmail.com</a></p>
 
   <footer>© 2026 nkmrkoubou</footer>
 </div>
